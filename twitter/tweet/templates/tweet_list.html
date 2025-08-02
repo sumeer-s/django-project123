@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block title %}All Tweets{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">THIS IS A TWEET PAGE</h1>
+<a class="btn btn-success mb-4" href="{% url 'tweet_create' %}">Create a tweet</a>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+    {% for tweet in tweets %}
+    <div class="col">
+        <div class="card tweet-card">
+            <img src="{{ tweet.photo.url }}" class="card-img-top" alt="Tweet Image">
+            <div class="card-body">
+                <h5 class="card-title">{{ tweet.user.username }}</h5>
+                <p class="card-text">{{ tweet.text }}</p>
+                {% if tweet.user == user %}
+                <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-danger btn-sm">Delete</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

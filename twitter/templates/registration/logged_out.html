@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="alert alert-info shadow-sm" role="alert">
+        <h4 class="alert-heading">👋 You’ve been logged out</h4>
+        <p class="mb-0">
+            Want to log back in? 
+            <a href="{% url 'login' %}" class="alert-link">Click here to login.</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
